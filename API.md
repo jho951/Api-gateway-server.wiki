@@ -1,4 +1,4 @@
-사용자 흐름 설명은 [사용자 흐름 전략](/Users/jhons/Downloads/BE/Api-gateway-server/docs/User-Flows.md), 정책 설명은 [시스템 흐름 전략](/Users/jhons/Downloads/BE/Api-gateway-server/docs/Routing-Policy.md)를 참고하세요.
+사용자 흐름 설명은 [사용자 흐름 전략](https://github.com/jho951/Api-gateway-server/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%9D%90%EB%A6%84-%EC%A0%84%EB%9E%B5), 정책 설명은 [시스템 흐름 전략](/Users/jhons/Downloads/BE/Api-gateway-server/docs/Routing-Policy.md)를 참고하세요.
 
 ## Health Check
 
