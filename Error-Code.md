@@ -1,11 +1,19 @@
 
-## Source Of Truth
+### Source Of Truth
 
 최종 기준은 [ErrorCode.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/code/ErrorCode.java) 입니다.
 
 문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신합니다.
 
-## 응답구조
+### 필드:
+
+- `httpStatus`: HTTP 상태 코드
+- `success`: 항상 `false`
+- `message`: 사용자/클라이언트가 해석할 수 있는 메시지
+- `code`: 게이트웨이 비즈니스 오류 코드
+- `data`: 오류 응답에서는 항상 `null`
+
+### 응답구조
 
 ```json
 {
@@ -17,15 +25,7 @@
 }
 ```
 
-### 필드:
-
-- `httpStatus`: HTTP 상태 코드
-- `success`: 항상 `false`
-- `message`: 사용자/클라이언트가 해석할 수 있는 메시지
-- `code`: 게이트웨이 비즈니스 오류 코드
-- `data`: 오류 응답에서는 항상 `null`
-
-## Fixed Error Codes
+### Fixed Error Codes
 
 | Enum | HTTP | Code | Message | Meaning |
 |---|---:|---:|---|---|
@@ -41,7 +41,7 @@
 | `UPSTREAM_FAILURE` | 502 | 9106 | 업스트림 호출에 실패했습니다. | 업스트림 I/O 실패 또는 비정상 호출 실패 |
 | `FAIL` | 400 | 9999 | 요청 응답 실패, 관리자에게 문의해주세요. | 분류되지 않은 gateway 내부 예외 |
 
-## Mapping Rules
+### Mapping Rules
 
 - `UNAUTHORIZED`: Auth Service 검증 결과가 인증 실패일 때 사용한다.
 - `FORBIDDEN`: 인증은 되었지만 접근 권한이 없거나, internal/admin/IP 정책에 의해 차단될 때 사용한다.
