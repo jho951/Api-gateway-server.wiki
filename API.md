@@ -1,4 +1,4 @@
-사용자 흐름 설명은 [User API Flows](/Users/jhons/Downloads/BE/Api-gateway-server/docs/User-Flows.md), 정책 설명은 [Routing Policy](/Users/jhons/Downloads/BE/Api-gateway-server/docs/Routing-Policy.md)를 함께 보면 됩니다.
+사용자 흐름 설명은 [사용자 흐름 전략](/Users/jhons/Downloads/BE/Api-gateway-server/docs/User-Flows.md), 정책 설명은 [시스템 흐름 전략](/Users/jhons/Downloads/BE/Api-gateway-server/docs/Routing-Policy.md)를 참고하세요.
 
 ## Health Check
 
