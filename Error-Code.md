@@ -1,3 +1,10 @@
+
+## Source Of Truth
+
+최종 기준은 [ErrorCode.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/code/ErrorCode.java) 입니다.
+
+문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신합니다.
+
 ## 응답구조
 
 ```json
@@ -42,8 +49,3 @@
 - `UPSTREAM_FAILURE`: 일반적인 업스트림 I/O 실패에 사용한다.
 - `FAIL`: 위 규칙으로 분류되지 않은 예외에 사용한다.
 
-## Source Of Truth
-
-운영 계약의 최종 기준은 코드의 [ErrorCode.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/code/ErrorCode.java) 입니다.
-
-문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신해야 한다.
