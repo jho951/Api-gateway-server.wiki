@@ -1,6 +1,3 @@
-[사용자 흐름 전략](https://github.com/jho951/Api-gateway-server/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%9D%90%EB%A6%84-%EC%A0%84%EB%9E%B5)
-[시스템 흐름 전략](https://github.com/jho951/Api-gateway-server/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%9D%90%EB%A6%84-%EC%A0%84%EB%9E%B5)
-
 ## Health Check
 
 | Method | Path | 설명 | 인증 |
