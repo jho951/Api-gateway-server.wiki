@@ -44,6 +44,6 @@
 
 ## Source Of Truth
 
-운영 계약의 최종 기준은 코드의 [ErrorCode.java](/Users/jhons/Downloads/BE/Api-gateway-server/src/main/java/com/gateway/code/ErrorCode.java) 입니다.
+운영 계약의 최종 기준은 코드의 [ErrorCode.java](/blob/master/src/main/java/com/gateway/code/ErrorCode.java) 입니다.
 
 문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신해야 한다.
