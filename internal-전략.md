@@ -40,8 +40,7 @@
 
 참고 코드:
 
-- [GatewayApiPaths.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/api/GatewayApiPaths.java#L15)
-- [GatewayApiPaths.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/api/GatewayApiPaths.java#L27)
+- [GatewayApiPaths.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/api/GatewayApiPaths.java)
 
 ## 사용자 흐름과의 차이
 
