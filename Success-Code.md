@@ -6,14 +6,12 @@
 
   문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신합니다.
 
-  ### 필드:
+  ### 필드
+>   success와 data는 [GlobalResponse](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/dto/GlobalResponse.java) 에서 관리합니다.
 
   - httpStatus: HTTP 상태 코드
   - code: 게이트웨이 성공 코드
   - message: 사용자/클라이언트가 해석할 수 있는 메시지
-
-  success와 data는 GlobalResponse에서 관리합니다.
-
   - success: 성공 응답에서는 항상 true
   - data: 실제 응답 데이터
 
