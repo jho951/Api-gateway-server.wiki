@@ -2,7 +2,7 @@
 
   ### Source Of Truth
 
-  최종 기준은 SuccessCode.java (https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/code/SuccessCode.java) 입니다.
+  최종 기준은 [SuccessCode.java](https://github.com/jho951/Api-gateway-server/blob/main/src/main/java/com/gateway/code/SuccessCode.java) 입니다.
 
   문서와 코드가 다르면 코드를 수정하기 전에 이 문서를 먼저 갱신합니다.
 
