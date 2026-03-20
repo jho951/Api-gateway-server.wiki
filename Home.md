@@ -1,3 +1,9 @@
-# Welcome to the Api-gateway-server wiki!
+# Api-gateway-server 문서
 
-[사용자 흐름 전략](https://github.com/jho951/Api-gateway-server/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%9D%90%EB%A6%84-%EC%A0%84%EB%9E%B5)
+
+## 기술 스택
+- Java 17
+- Spring Boot 3.3.5
+- Spring Data JPA, Spring Security, Validation
+- H2 (dev)
+- Gradle 9.x
