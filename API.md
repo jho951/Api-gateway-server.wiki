@@ -1,6 +1,5 @@
-
-
-• | 경로(Path) | 메서드 | 역할(RouteType) | 업스트림 | 용도 |
+### 현재 기본 라우트에 ADMIN 타입으로 등록된 경로는 없습니다.
+ | 경로(Path) | 메서드 | 역할(RouteType) | 업스트림 | 용도 |
   |---|---|---|---|---|
   | /v1/health | ALL (운영상 GET 권장) | GATEWAY_LOCAL | Gateway 직접 응답 | 헬스체크 |
   | /v1/ready | ALL (운영상 GET 권장) | GATEWAY_LOCAL | Gateway 직접 응답 | 레디니스 체크 |
@@ -27,8 +26,3 @@
   | /v1/workspaces/** | ALL | PROTECTED | block-service | 워크스페이스 API |
   | /v1/documents/** | ALL | PROTECTED | block-service | 문서 API |
   | /v1/admin/** | ALL | PROTECTED | block-service | 관리자 API(현재 ADMIN 아님) |
-
-  추가 메모:
-
-  - 현재 기본 라우트에 ADMIN 타입으로 등록된 경로는 없습니다.
-  - INTERNAL은 X-Internal-Request-Secret 검증이 필요합니다.
