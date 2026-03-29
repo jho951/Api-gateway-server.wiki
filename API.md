@@ -1,56 +1,34 @@
-## Health Check
 
-| Method | Path | 설명 | 인증 |
-|---|---|---|---|
-| `GET` | `/health` | liveness 확인 | 필요 없음 |
-| `GET` | `/ready` | readiness 확인 | 필요 없음 |
 
-## Public API
+• | 경로(Path) | 메서드 | 역할(RouteType) | 업스트림 | 용도 |
+  |---|---|---|---|---|
+  | /v1/health | ALL (운영상 GET 권장) | GATEWAY_LOCAL | Gateway 직접 응답 | 헬스체크 |
+  | /v1/ready | ALL (운영상 GET 권장) | GATEWAY_LOCAL | Gateway 직접 응답 | 레디니스 체크 |
+  | /v1/auth/internal/** | ALL | PUBLIC | auth-service | auth 내부 연동 경로(현재 PUBLIC 매핑) |
+  | /v1/auth/login | ALL | PUBLIC | auth-service | 로그인 |
+  | /v1/auth/login/github | ALL | PUBLIC | auth-service | GitHub 로그인 진입 |
+  | /v1/auth/oauth2/authorize/** | ALL | PUBLIC | auth-service | OAuth2 authorize |
+  | /v1/auth/oauth/github/callback | ALL | PUBLIC | auth-service | OAuth callback |
+  | /v1/auth/sso/start | ALL | PUBLIC | auth-service | SSO 시작 |
+  | /v1/auth/exchange | ALL | PUBLIC | auth-service | 토큰/티켓 교환 |
+  | /v1/auth/refresh | ALL | PUBLIC | auth-service | 토큰 갱신 |
+  | /v1/auth/logout | ALL | PUBLIC | auth-service | 로그아웃 |
+  | /v1/oauth2/** | ALL | PUBLIC | auth-service | OAuth2 관련 경로 |
+  | /v1/login/oauth2/** | ALL | PUBLIC | auth-service | OAuth2 로그인 콜백 계열 |
+  | /v1/.well-known/jwks.json | ALL | PUBLIC | auth-service | JWKS 공개 |
+  | /v1/auth/me | ALL | PUBLIC | auth-service | 내 인증정보 조회 |
+  | /v1/error | ALL | PUBLIC | auth-service | 에러 처리 경로 |
+  | /v1/auth/session | ALL | PROTECTED | auth-service | 세션 조회(인증 필요) |
+  | /v1/users/signup | ALL | PUBLIC | user-service | 회원가입 |
+  | /v1/users/me | ALL | PUBLIC | user-service | 내 사용자정보 조회 |
+  | /v1/internal/users/find-or-create-and-link-social | ALL | INTERNAL | user-service | 내부 사용자 연동 |
+  | /v1/internal/users/** | ALL | INTERNAL | user-service | 내부 사용자 API |
+  | /v1/internal/** | ALL | INTERNAL | auth-service | 내부 공용 API |
+  | /v1/workspaces/** | ALL | PROTECTED | block-service | 워크스페이스 API |
+  | /v1/documents/** | ALL | PROTECTED | block-service | 문서 API |
+  | /v1/admin/** | ALL | PROTECTED | block-service | 관리자 API(현재 ADMIN 아님) |
 
-| Method | Path | Upstream | 설명 |
-|---|---|---|---|
-| `GET` | `/auth/login/github` | Auth Service | GitHub 로그인 시작 |
-| `GET` | `/auth/oauth/github/callback` | Auth Service | OAuth callback |
+  추가 메모:
 
-## Protected API
-
-| Method | Path Pattern | Upstream | 설명 |
-|---|---|---|---|
-| `GET` | `/auth/session` | Auth Service | 현재 세션 조회 |
-| `GET` | `/users/me` | User Service | 현재 사용자 조회 |
-| `*` | `/blocks/**` | Block Service | 차단 도메인 API |
-| `*` | `/documents/**` | Document Service | 문서 도메인 API |
-| `*` | `/permissions/**` | Permission Service | 권한 도메인 API |
-
-## Admin API
-
-| Method | Path Pattern | Upstream | 설명 |
-|---|---|---|---|
-| `*` | `/admin/users/**` | User Service | 관리자 사용자 API |
-| `*` | `/admin/blocks/**` | Block Service | 관리자 차단 API |
-| `*` | `/admin/permissions/**` | Permission Service | 관리자 권한 API |
-
-## Internal API
-
-내부 API는 외부 공개용 기능이 아닙니다.
-
-예:
-
-- `/auth/internal/**`
-- `/permissions/internal/**`
-
-즉, 이 경로들은 API 사용자 흐름 문서의 대상이 아니라 내부 계약 문서의 대상입니다.
-
-세부 내용은 [Internal Contracts](/Users/jhons/Downloads/BE/Api-gateway-server/docs/Internal-Contracts.md)에 정리되어 있습니다.
-
-## Downstream 으로 전달하는 주요 헤더
-
-- `X-Original-Method`
-- `X-Original-Path`
-- `X-User-Id`
-- `X-User-Role`
-- `X-Session-Id`
-- `X-Request-Id`
-- `X-Correlation-Id`
-
-Gateway는 외부 요청에 같은 이름의 헤더가 있어도 그대로 믿지 않습니다. 먼저 제거한 뒤 검증된 값으로 다시 넣습니다.
+  - 현재 기본 라우트에 ADMIN 타입으로 등록된 경로는 없습니다.
+  - INTERNAL은 X-Internal-Request-Secret 검증이 필요합니다.
